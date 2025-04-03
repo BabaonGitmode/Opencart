@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="m-site" thread-count="5" parallel="tests">
+
+    <!--<listeners>
+        <listener class-name="msite_package.msite_utilities.Reporting" />
+    </listeners>-->
+
+    <listeners>
+        <listener class-name="Opencart.Utilities.ExtentReportManager" />
+    </listeners>-->
+    <test name="Chrome">
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <!--<class name="apitest.usertests"/>-->
+            <!--<class name="msite_package.msite_testcases.TC_msite_login"/>-->
+            <!--<class name="msite_package.msite_testcases.TC_Forms"/>-->
+            <class name="Opencart.Testcases.TC_RegistrationUser"/>
+            <!--  <class name="com.inetbanking.testcases.TC_AddNewCustomer"/>-->
+            <!-- <class name="apitest.DatadrivenTests"/>-->
+        </classes>
+    </test> <!-- PetTests -->
+
+
+    <test name="Edge">
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <!--<class name="apitest.usertests"/>-->
+
+            <!--<class name="msite_package.msite_testcases.TC_msite_login"/>-->
+            <!--<class name="msite_package.msite_testcases.TC_Forms"/>-->
+            <class name="Opencart.Testcases.TC_RegistrationUser"/>
+            <!--  <class name="com.inetbanking.testcases.TC_AddNewCustomer"/>-->
+            <!-- <class name="apitest.DatadrivenTests"/>-->
+        </classes>
+    </test> <!-- PetTests -->
+
+
+    <test name="Firefox">
+        <parameter name="os" value="windows"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <!--<class name="apitest.usertests"/>-->
+
+            <!--<class name="msite_package.msite_testcases.TC_msite_login"/>-->
+            <!--<class name="msite_package.msite_testcases.TC_Forms"/>-->
+            <class name="Opencart.Testcases.TC_RegistrationUser"/>
+            <!--  <class name="com.inetbanking.testcases.TC_AddNewCustomer"/>-->
+            <!-- <class name="apitest.DatadrivenTests"/>-->
+        </classes>
+    </test> <!-- PetTests -->
+</suite> <!-- PetSuite -->

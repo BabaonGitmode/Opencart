@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Master suite">
+
+    <listeners>
+        <listener class-name="Opencart.Utilities.ExtentReportManager" />
+    </listeners>
+
+    <test name="Opencart tests">
+        <parameter name="platformName" value="mac"/>
+        <parameter name="browserName" value="chrome"/>
+        <classes>
+            <!--<class name="apitest.usertests"/>-->
+
+            <!--<class name="msite_package.msite_testcases.TC_msite_login"/>-->
+            <!--<class name="msite_package.msite_testcases.TC_Forms"/>-->
+            <!--<class name="Opencart.Testcases.TC_RegistrationUser"/>-->
+            <!--<class name="Opencart.Testcases.TC_LoginDDT"/>-->
+            <class name="Opencart.Testcases.TC_Purchase"/>
+            <!--<class name="Opencart.Testcases.TC_Login"/>-->
+            <!--  <class name="com.inetbanking.testcases.TC_AddNewCustomer"/>-->
+            <!-- <class name="apitest.DatadrivenTests"/>-->
+        </classes>
+    </test> <!-- PetTests -->
+</suite> <!-- PetSuite -->
