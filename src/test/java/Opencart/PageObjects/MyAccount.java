@@ -6,7 +6,7 @@ import org.openqa.selenium.support.FindBy;
 
 public class MyAccount extends BasePage{
     public MyAccount(WebDriver driver) {
-        super();
+        super(driver);
     }
 
 

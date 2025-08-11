@@ -9,13 +9,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static Opencart.Testcases.BaseClass.driver;
-
 
 public class BasePage {
 
     WebDriver driver;
-    public BasePage(){
+    public BasePage(WebDriver driver){
 
         this.driver= driver;
         PageFactory.initElements(driver,this);

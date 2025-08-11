@@ -35,70 +35,75 @@ public class BaseClass {
    public Logger logger;
    public Properties p;
 
-   @BeforeClass
-   @Parameters({"platformName","browserName"})
-    public void setup(String platformName, String browserName) throws IOException {
-       FileReader file = new FileReader("/Users/user/IdeaProjects/Opencart/src/config.properties");
-       p = new Properties();
-       p.load(file);
-       logger = LogManager.getLogger(this.getClass());
-       //PropertyConfigurator.configure("log4j.properties");
+    @BeforeClass
+    @Parameters({"platformName", "browserName"})
+    public void setup(String platformName, String browserName) {
+        try {
+            FileReader file = new FileReader("src/config.properties");
+            p = new Properties();
+            p.load(file);
+            logger = LogManager.getLogger(this.getClass());
 
-       //Remote
-       if (p.getProperty("execution_env").equalsIgnoreCase("remote")) {
-           DesiredCapabilities cap = new DesiredCapabilities();
-           if (platformName.equalsIgnoreCase("mac")) {
-               cap.setPlatform(Platform.MAC);
-           } else if (platformName.equalsIgnoreCase("windows")) {
-               cap.setPlatform(Platform.WIN11);
-           } else if (platformName.equalsIgnoreCase("Linux")) {
-               cap.setPlatform(Platform.LINUX);
-           } else {
-               System.out.println("no matching os");
-               return;
-           }
+            String executionEnv = p.getProperty("execution_env");
+            if (executionEnv.equalsIgnoreCase("remote")) {
+                DesiredCapabilities cap = new DesiredCapabilities();
+                if (platformName.equalsIgnoreCase("mac")) {
+                    cap.setPlatform(Platform.MAC);
+                } else if (platformName.equalsIgnoreCase("windows")) {
+                    cap.setPlatform(Platform.WIN11);
+                } else if (platformName.equalsIgnoreCase("linux")) {
+                    cap.setPlatform(Platform.LINUX);
+                } else {
+                    throw new IllegalStateException("No matching OS: " + platformName);
+                }
 
-           //browser
-           switch (browserName.toLowerCase()) {
-               case "chrome":
-                   cap.setBrowserName("chrome");
-                   break;
-               case "edge":
-                   cap.setBrowserName("edge");
-                   break;
-               case "firefox":
-                   cap.setBrowserName("firefox");
-                   break;
-           }
+                switch (browserName.toLowerCase()) {
+                    case "chrome":
+                        cap.setBrowserName("chrome");
+                        break;
+                    case "edge":
+                        cap.setBrowserName("edge");
+                        break;
+                    case "firefox":
+                        cap.setBrowserName("firefox");
+                        break;
+                    default:
+                        throw new IllegalStateException("Invalid browser name: " + browserName);
+                }
 
-           driver = new RemoteWebDriver(new URL("http://192.168.101.104:4444/"), cap);
+                driver = new RemoteWebDriver(new URL("http://192.168.101.104:4444/"), cap);
 
-       }
-       //Local
-       if (p.getProperty("execution_env").equalsIgnoreCase("local")) {
+            } else if (executionEnv.equalsIgnoreCase("local")) {
 
-           switch (browserName.toLowerCase()) {
-               case "chrome":
-                   driver = new ChromeDriver();
-                   break;
-               case "edge":
-                   driver = new EdgeDriver();
-                   break;
-               case "firefox":
-                   driver = new FirefoxDriver();
-                   break;
-               default:
-                   System.out.println("Invalid browser name");
-                   return;
-           }
-           //WebDriverManager.chromedriver().setup();
-           //driver = new ChromeDriver();
-           driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-           driver.manage().deleteAllCookies();
-           logger.info("end point hit");
-           driver.get(p.getProperty("url"));
-       }}
-
+                switch (browserName.toLowerCase()) {
+                    case "chrome":
+                        WebDriverManager.chromedriver().setup();
+                        driver = new ChromeDriver();
+                        break;
+                    case "edge":
+                        driver = new EdgeDriver();
+                        break;
+                    case "firefox":
+                        driver = new FirefoxDriver();
+                        break;
+                    default:
+                        throw new IllegalStateException("Invalid browser name: " + browserName);
+                }
+                driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+                driver.manage().deleteAllCookies();
+                logger.info("end point hit");
+                driver.get(p.getProperty("url"));
+            } else {
+                throw new IllegalStateException("Invalid execution environment: " + executionEnv);
+            }
+        } catch (IOException e) {
+            logger.error("Error reading properties file: " + e.getMessage());
+            throw new RuntimeException("Failed to load configuration", e);
+        } catch (Exception e) {
+            logger.error("Error initializing WebDriver: " + e.getMessage());
+            throw new RuntimeException("WebDriver initialization failed", e);
+        }
+    }
 
 
        @AfterClass

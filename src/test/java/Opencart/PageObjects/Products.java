@@ -10,6 +10,7 @@ import org.openqa.selenium.support.PageFactory;
 public class Products extends BasePage {
 
     public Products(WebDriver driver) {
+        super(driver);
         this.driver=driver;
         PageFactory.initElements(driver,this);
       //  super();

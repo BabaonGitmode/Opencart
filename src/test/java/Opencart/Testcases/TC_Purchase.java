@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 
 public class TC_Purchase extends BaseClass {
 
-    @Test(groups = {"Sanity", "Master"})
+    @Test() //groups = {"Sanity", "Master"}
     public void Purchase() throws InterruptedException {
 
         HomePage HP = new HomePage(driver);

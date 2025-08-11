@@ -15,9 +15,9 @@
             <!--<class name="msite_package.msite_testcases.TC_msite_login"/>-->
             <!--<class name="msite_package.msite_testcases.TC_Forms"/>-->
             <!--<class name="Opencart.Testcases.TC_RegistrationUser"/>-->
-            <!--<class name="Opencart.Testcases.TC_LoginDDT"/>-->
-            <class name="Opencart.Testcases.TC_Purchase"/>
-            <!--<class name="Opencart.Testcases.TC_Login"/>-->
+           <!-- <class name="Opencart.Testcases.TC_LoginDDT"/>-->
+            <!--<class name="Opencart.Testcases.TC_Purchase"/>-->
+            <class name="Opencart.Testcases.TC_Login"/>
             <!--  <class name="com.inetbanking.testcases.TC_AddNewCustomer"/>-->
             <!-- <class name="apitest.DatadrivenTests"/>-->
         </classes>
